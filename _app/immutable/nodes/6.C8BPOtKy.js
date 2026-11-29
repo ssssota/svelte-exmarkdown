@@ -1,0 +1,3 @@
+import{E as e,F as t,H as n,J as r,N as i,O as a,R as o,Y as s,s as c}from"../chunks/CkS2nhg4.js";import{t as l}from"../chunks/DVMQKzfK.js";import{n as u,t as d}from"../chunks/B9eHjBij.js";var f=a(`<textarea></textarea> <!>`,1);function p(a){let p=s(`$$
+\\sqrt{2}
+$$`),m=[{remarkPlugin:[d],rehypePlugin:[u]}];var h=f(),g=i(h);n(g);var _=t(g,2);l(_,{get md(){return o(p)},get plugins(){return m}}),c(g,()=>o(p),e=>r(p,e)),e(a,h)}export{p as component};
