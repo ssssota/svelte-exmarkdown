@@ -4,7 +4,11 @@
 	import Renderer from './Renderer.svelte';
 	import { getComponentsMap, ref, setAstContext } from './contexts.svelte';
 	import type { HastNode } from './types';
-	import { resolveComponent, snippetRendererMarker } from './utils';
+	import {
+		resolveComponent,
+		snippetRendererMarker,
+		toElementAttributes
+	} from './utils';
 	type Props = {
 		astNode: HastNode;
 	};
@@ -45,13 +49,15 @@
 {:else if astNode.type === 'element'}
 	{@const Component = resolveComponent(components.current, astNode.tagName)}
 	{#if typeof Component === 'string'}
-		{#if getContext(svgContextKey)}
+		{@const isSvg = getContext<boolean>(svgContextKey) ?? false}
+		{@const attributes = toElementAttributes(astNode.properties, isSvg)}
+		{#if isSvg}
 			{@const svgElement = Component as XmlnsSupportedElement}
 			{#if Array.isArray(astNode.children) && astNode.children.length !== 0}
 				<svelte:element
 					this={svgElement}
 					xmlns="http://www.w3.org/2000/svg"
-					{...astNode.properties}
+					{...attributes}
 				>
 					{@render children(astNode.children)}
 				</svelte:element>
@@ -59,15 +65,15 @@
 				<svelte:element
 					this={svgElement}
 					xmlns="http://www.w3.org/2000/svg"
-					{...astNode.properties}
+					{...attributes}
 				/>
 			{/if}
 		{:else if Array.isArray(astNode.children) && astNode.children.length !== 0}
-			<svelte:element this={Component} {...astNode.properties}>
+			<svelte:element this={Component} {...attributes}>
 				{@render children(astNode.children)}
 			</svelte:element>
 		{:else}
-			<svelte:element this={Component} {...astNode.properties} />
+			<svelte:element this={Component} {...attributes} />
 		{/if}
 	{:else if Component !== null}
 		{#if snippetRendererMarker in Component && Component[snippetRendererMarker]}

@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      property-information:
+        specifier: ^7.2.0
+        version: 7.2.0
       remark-gfm:
         specifier: ^4.0.1
         version: 4.0.1

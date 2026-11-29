@@ -1,3 +1,4 @@
+import { find, html, svg } from 'property-information';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import type { Snippet } from 'svelte';
@@ -6,6 +7,7 @@ import type {
 	Component,
 	ComponentsMap,
 	HastNode,
+	HastProperties,
 	Parser,
 	Plugin,
 	UnistNode
@@ -16,51 +18,50 @@ export const nonNullable = <T>(value: T | null | undefined) => value != null;
 const camelToKebab = (str: string) =>
 	str.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
-const transformClassName = (node: HastNode) => {
-	// convert className array to class string
-	if (
-		node.type !== 'element' ||
-		node.properties === undefined ||
-		(!Array.isArray(node.properties.className) &&
-			typeof node.properties.className !== 'string')
-	)
-		return;
-	node.properties.class = Array.isArray(node.properties.className)
-		? node.properties.className.join(' ')
-		: node.properties.className;
-	delete node.properties.className;
-};
-const transformAriaProps = (node: HastNode) => {
-	if (node.type !== 'element' || node.properties === undefined) return;
-	const ariaProps = Object.keys(node.properties).filter((key) =>
-		key.startsWith('aria')
-	);
-	for (const key of ariaProps) {
-		const value = node.properties[key];
-		delete node.properties[key];
-		node.properties[camelToKebab(key)] = value;
-	}
-};
-const transform = (node: HastNode) => {
-	transformClassName(node);
-	transformAriaProps(node);
-};
-
-const visit = (visitor: (node: HastNode) => unknown, node: HastNode) => {
-	visitor(node);
-	node.children?.forEach((child) => visit(visitor, child));
-};
-
-const rehypeReactPropsToSvelteProps: UnifiedPlugin = () => {
-	return (node: UnistNode, _file, done) => {
-		try {
-			visit(transform, node as HastNode);
-			done();
-		} catch (e) {
-			if (e instanceof Error) return done(e);
-			return done(new Error(String(e)));
+const normalizeRendererProps = (node: HastNode) => {
+	if (node.type === 'element' && node.properties) {
+		const { properties } = node;
+		const { className } = properties;
+		if (Array.isArray(className) || typeof className === 'string') {
+			properties.class = Array.isArray(className)
+				? className.join(' ')
+				: className;
+			delete properties.className;
 		}
-	};
+
+		for (const key of Object.keys(properties)) {
+			if (!key.startsWith('aria')) continue;
+			const info = find(html, key);
+			const attribute = info.defined ? info.attribute : camelToKebab(key);
+			if (attribute === key) continue;
+			properties[attribute] = properties[key];
+			delete properties[key];
+		}
+	}
+	node.children?.forEach(normalizeRendererProps);
+};
+
+const rehypeNormalizeRendererProps: UnifiedPlugin = () => (node: UnistNode) =>
+	normalizeRendererProps(node as HastNode);
+
+export const toElementAttributes = (
+	properties: HastProperties | undefined,
+	isSvg: boolean
+) => {
+	if (!properties) return;
+	const schema = isSvg ? svg : html;
+	return Object.fromEntries(
+		Object.entries(properties).map(([key, value]) => {
+			const info = find(schema, key);
+			if (Array.isArray(value)) {
+				if (info.commaSeparated) value = value.join(', ');
+				else if (info.spaceSeparated || info.commaOrSpaceSeparated)
+					value = value.join(' ');
+			}
+			if (info.attribute.startsWith('data-') && value === true) value = '';
+			return [info.attribute, value];
+		})
+	);
 };
 
 export const createParser = (
@@ -71,7 +72,7 @@ export const createParser = (
 		.use(plugins.map((plugin) => plugin.remarkPlugin).filter(nonNullable))
 		.use(remarkRehype, { allowDangerousHtml: true })
 		.use(plugins.map((plugin) => plugin.rehypePlugin).filter(nonNullable))
-		.use(rehypeReactPropsToSvelteProps);
+		.use(rehypeNormalizeRendererProps);
 	return (md: string) => processor.runSync(processor.parse(md), md);
 };
 
