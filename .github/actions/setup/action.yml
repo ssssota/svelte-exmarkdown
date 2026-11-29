@@ -1,13 +1,18 @@
 name: Setup and Install deps
 description: Setup Node.js/pnpm. Install dependencies.
+inputs:
+  registry-url:
+    description: npm registry URL for publishing
+    required: false
 runs:
   using: 'composite'
   steps:
-    - uses: pnpm/action-setup@v6
-    - uses: actions/setup-node@v7
+    - uses: pnpm/action-setup@v6.1.1
+    - uses: actions/setup-node@v7.1.0
       with:
         node-version: lts/*
         cache: pnpm
+        registry-url: ${{ inputs.registry-url }}
     - name: Install deps
       run: pnpm install
       shell: bash

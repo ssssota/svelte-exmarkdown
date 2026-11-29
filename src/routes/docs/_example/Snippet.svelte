@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Markdown from '$lib';
+	import Markdown from '#lib';
 
 	let md = $state('# Red underlined!');
 </script>

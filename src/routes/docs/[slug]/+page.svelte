@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Markdown, { type Plugin } from '$lib';
-	import { gfmPlugin } from '$lib/gfm';
+	import Markdown, { type Plugin } from '#lib';
+	import { gfmPlugin } from '#lib/gfm/index.ts';
 	import { examplePlugin } from '../_example';
 	import { highlightPlugin } from '../_highlight';
 	import { mermaidPlugin } from '../_mermaid';

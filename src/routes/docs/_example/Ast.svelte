@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Plugin } from '$lib';
-	import Markdown from '$lib';
+	import type { Plugin } from '#lib';
+	import Markdown from '#lib';
 	import DumpAst from './DumpAst.svelte';
 
 	let md = $state('# Hello World');

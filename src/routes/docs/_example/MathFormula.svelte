@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Plugin } from '$lib';
-	import Markdown from '$lib';
+	import type { Plugin } from '#lib';
+	import Markdown from '#lib';
 	import 'katex/dist/katex.min.css';
 	import rehypeKatex from 'rehype-katex';
 	import remarkMath from 'remark-math';

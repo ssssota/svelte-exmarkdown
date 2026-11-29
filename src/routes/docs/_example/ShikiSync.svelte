@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Plugin } from '$lib';
-	import Markdown from '$lib';
+	import type { Plugin } from '#lib';
+	import Markdown from '#lib';
 	import rehypeShikiFromHighlighter from '@shikijs/rehype/core';
 	import { createHighlighterCoreSync } from 'shiki/core';
 	import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';

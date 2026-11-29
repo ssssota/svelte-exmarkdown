@@ -1,8 +1,8 @@
 <script lang="ts">
-	import SvelteExmarkdown from '$lib';
-	import { gfmPlugin } from '$lib/gfm';
-	import type { Parser, Plugin } from '$lib/types';
-	import { createParser } from '$lib/utils';
+	import SvelteExmarkdown from '#lib';
+	import { gfmPlugin } from '#lib/gfm/index.ts';
+	import type { Parser, Plugin } from '#lib/types.ts';
+	import { createParser } from '#lib/utils.ts';
 	import rehypeRaw from 'rehype-raw';
 	import Readme from '../../README.md?raw';
 	import Header from './Header.svelte';
