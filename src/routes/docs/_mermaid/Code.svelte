@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getAstNode } from '$lib/contexts.svelte';
+	import { getAstNode } from '#lib/contexts.svelte.ts';
 	import mermaid from 'mermaid';
 	let source: HTMLElement | null = $state(null);
 	const ast = getAstNode();

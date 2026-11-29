@@ -1,4 +1,4 @@
-import type { Plugin } from '$lib';
+import type { Plugin } from '#lib';
 import type { LanguageFn } from 'highlight.js';
 import css from 'highlight.js/lib/languages/css';
 import javascript from 'highlight.js/lib/languages/javascript';

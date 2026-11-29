@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getAstNode } from '$lib';
+	import { getAstNode } from '#lib';
 
 	const astContext = getAstNode();
 </script>

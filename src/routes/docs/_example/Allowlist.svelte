@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Plugin } from '$lib';
-	import Markdown, { allowlist } from '$lib';
+	import type { Plugin } from '#lib';
+	import Markdown, { allowlist } from '#lib';
 
 	let md = $state(
 		'# Skipped\n\nOnly paragraph, *em*, **strong** and [link](https://example.com) are rendered'

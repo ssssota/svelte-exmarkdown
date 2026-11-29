@@ -1,4 +1,4 @@
-import type { HastNode, Plugin } from '$lib';
+import type { HastNode, Plugin } from '#lib';
 import type { Root as MdastRoot } from 'mdast';
 import type { Component } from 'svelte';
 import Allowlist from './Allowlist.svelte';
@@ -93,7 +93,7 @@ export const examplePlugin: Plugin = {
 					type: 'code',
 					lang: 'svelte',
 					value: component.raw.replace(
-						/import (.+) from '\$lib';/gm,
+						/import (.+) from '#lib';/gm,
 						"import $1 from 'svelte-exmarkdown';"
 					)
 				},
