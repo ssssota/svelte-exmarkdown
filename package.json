@@ -26,6 +26,7 @@
 		"svelte": "^5.1.3"
 	},
 	"dependencies": {
+		"property-information": "^7.2.0",
 		"remark-gfm": "^4.0.1",
 		"remark-parse": "^11.0.0",
 		"remark-rehype": "^11.1.2",
