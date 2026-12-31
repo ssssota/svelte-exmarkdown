@@ -1,5 +1,11 @@
 # svelte-exmarkdown
 
+## 5.0.4
+
+### Patch Changes
+
+- [#403](https://github.com/ssssota/svelte-exmarkdown/pull/403) [`8d398e2`](https://github.com/ssssota/svelte-exmarkdown/commit/8d398e234e52ab7ad5257d4cb408d809aa7b0c7c) Thanks [@ssssota](https://github.com/ssssota)! - Render HAST properties as HTML and SVG attributes, including GFM footnote markers, ARIA references, and token lists.
+
 ## 5.0.3
 
 ### Patch Changes
