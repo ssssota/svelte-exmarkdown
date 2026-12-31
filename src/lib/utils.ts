@@ -1,4 +1,4 @@
-import { find, html, svg } from 'property-information';
+import * as attributes from './attributes.generated.js';
 import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import type { Snippet } from 'svelte';
@@ -18,6 +18,26 @@ export const nonNullable = <T>(value: T | null | undefined) => value != null;
 const camelToKebab = (str: string) =>
 	str.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
+const createSchema = (
+	specific: typeof attributes.html | typeof attributes.svg
+) => {
+	const names = new Map<string, string>();
+	const separators = new Map<string, string>();
+	for (const data of [attributes.shared, specific]) {
+		for (const [key, name] of Object.entries(data.aliases))
+			names.set(key.toLowerCase(), name);
+		for (const name of data.dashed.split(' '))
+			names.set(name.replaceAll('-', ''), name);
+		for (const name of data.lower.split(' ')) names.set(name, name);
+		for (const name of data.space) separators.set(name, ' ');
+		for (const name of data.comma) separators.set(name, ', ');
+	}
+	return { names, separators };
+};
+
+const html = createSchema(attributes.html);
+const svg = createSchema(attributes.svg);
+
 const normalizeRendererProps = (node: HastNode) => {
 	if (node.type === 'element' && node.properties) {
 		const { properties } = node;
@@ -31,8 +51,7 @@ const normalizeRendererProps = (node: HastNode) => {
 
 		for (const key of Object.keys(properties)) {
 			if (!key.startsWith('aria')) continue;
-			const info = find(html, key);
-			const attribute = info.defined ? info.attribute : camelToKebab(key);
+			const attribute = html.names.get(key.toLowerCase()) ?? camelToKebab(key);
 			if (attribute === key) continue;
 			properties[attribute] = properties[key];
 			delete properties[key];
@@ -49,17 +68,16 @@ export const toElementAttributes = (
 	isSvg: boolean
 ) => {
 	if (!properties) return;
-	const schema = isSvg ? svg : html;
+	const { names, separators } = isSvg ? svg : html;
 	return Object.fromEntries(
 		Object.entries(properties).map(([key, value]) => {
-			const info = find(schema, key);
-			if (Array.isArray(value)) {
-				if (info.commaSeparated) value = value.join(', ');
-				else if (info.spaceSeparated || info.commaOrSpaceSeparated)
-					value = value.join(' ');
-			}
-			if (info.attribute.startsWith('data-') && value === true) value = '';
-			return [info.attribute, value];
+			const name =
+				names.get(key.toLowerCase()) ??
+				(/^data[A-Z]/.test(key) ? camelToKebab(key) : key);
+			const separator = separators.get(name);
+			if (separator && Array.isArray(value)) value = value.join(separator);
+			if (name.startsWith('data-') && value === true) value = '';
+			return [name, value];
 		})
 	);
 };
