@@ -6,3 +6,4 @@ node_modules
 /coverage
 /dist
 pnpm-lock.yaml
+/src/lib/attributes.generated.js
