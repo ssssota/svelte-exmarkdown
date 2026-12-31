@@ -1,7 +1,7 @@
 // @ts-check
 import { build } from 'esbuild';
 
-const prebundleTargets = ['dist/utils.js', 'dist/gfm/index.js'];
+const prebundleTargets = ['dist/src/utils.js', 'dist/src/gfm/index.js'];
 
 Promise.all(
 	prebundleTargets.map((target) => {

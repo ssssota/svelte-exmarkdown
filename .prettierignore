@@ -7,3 +7,4 @@ node_modules
 /dist
 pnpm-lock.yaml
 /src/lib/attributes.generated.js
+/tests/commonmark.ts

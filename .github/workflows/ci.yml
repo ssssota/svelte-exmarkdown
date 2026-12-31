@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
       - run: pnpm package
       - run: pnpm lint
       - run: pnpm check
@@ -19,9 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
       - name: Install Playwright Browsers
-        run: npx playwright install
+        run: pnpm exec playwright install
       - run: pnpm package
       - run: pnpm test
       - uses: actions/upload-artifact@v7.0.2
@@ -35,9 +35,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
       - run: pnpm coverage
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         with:
           fail_ci_if_error: true
           token: ${{ secrets.CODECOV_TOKEN }}

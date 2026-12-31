@@ -5,7 +5,7 @@
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
-		"package": "node scripts/generate-attributes.js && svelte-package && node scripts/prebundle.js",
+		"package": "node scripts/generate-attributes.js && svelte-package --tsconfig tsconfig.package.json && node scripts/prebundle.js",
 		"preview": "vite preview",
 		"prepare": "node scripts/generate-attributes.js && svelte-kit sync",
 		"clean": "rimraf build coverage dist",
@@ -32,47 +32,47 @@
 		"unified": "^11.0.5"
 	},
 	"devDependencies": {
-		"@changesets/changelog-github": "^2.0.0",
-		"@changesets/cli": "^3.1.0",
+		"@changesets/changelog-github": "^2.0.1",
+		"@changesets/cli": "^3.2.0",
 		"@eslint/compat": "^2.1.1",
 		"@eslint/eslintrc": "^3.3.7",
 		"@eslint/js": "^10.0.1",
-		"@playwright/test": "^1.65.1",
-		"@shikijs/rehype": "^4.6.0",
-		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/kit": "^3.4.1",
-		"@sveltejs/package": "^3.0.3",
-		"@sveltejs/vite-plugin-svelte": "^7.3.2",
+		"@playwright/test": "^1.66.1",
+		"@shikijs/rehype": "^4.8.3",
+		"@sveltejs/adapter-static": "^4.0.2",
+		"@sveltejs/kit": "^3.7.0",
+		"@sveltejs/package": "^4.0.1",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
 		"@testing-library/svelte": "^5.4.2",
 		"@types/mdast": "^4.0.4",
-		"@types/node": "^26.6.11",
+		"@types/node": "^26.6.12",
 		"@vitest/coverage-v8": "^5.1.2",
 		"@vitest/ui": "^5.1.2",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.16.0",
-		"eslint-config-prettier": "^10.1.9",
+		"eslint": "^10.17.0",
+		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-svelte": "^3.24.1",
-		"globals": "^17.14.0",
-		"highlight.js": "^11.12.0",
+		"globals": "^17.15.1",
+		"highlight.js": "^11.13.0",
 		"highlightjs-svelte": "^1.0.6",
-		"jsdom": "^31.0.1",
-		"katex": "^0.19.1",
-		"mermaid": "^12.4.0",
-		"prettier": "^3.10.1",
+		"jsdom": "^31.3.0",
+		"katex": "^0.19.5",
+		"mermaid": "^13.0.0",
+		"prettier": "^3.10.3",
 		"prettier-plugin-svelte": "^4.2.0",
-		"rehype-highlight": "^7.0.2",
 		"property-information": "^7.2.0",
+		"rehype-highlight": "^7.0.2",
 		"rehype-katex": "^7.0.1",
 		"rehype-raw": "^7.0.0",
 		"remark-math": "^6.0.0",
-		"rimraf": "^6.1.4",
-		"shiki": "^4.6.0",
-		"svelte": "^5.59.2",
-		"svelte-check": "^4.7.8",
-		"svelte2tsx": "^0.7.63",
-		"typescript": "^6.0.3",
-		"typescript-eslint": "^8.74.0",
-		"vite": "^8.4.0",
+		"rimraf": "^6.1.7",
+		"shiki": "^4.8.3",
+		"svelte": "^5.63.1",
+		"svelte-check": "^4.8.2",
+		"svelte2tsx": "^0.7.68",
+		"typescript": "6.0.3",
+		"typescript-eslint": "^8.79.0",
+		"vite": "^8.4.6",
 		"vite-tsconfig-paths": "^6.1.1",
 		"vitest": "^5.1.2",
 		"water.css": "^2.1.1"
@@ -93,75 +93,76 @@
 		"plugin"
 	],
 	"license": "MIT",
-	"packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975",
+	"packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0",
 	"files": [
 		"dist",
-		"!dist/attributes.generated.*"
+		"!dist/src/attributes.generated.*",
+		"!dist/types/attributes.generated.*"
 	],
 	"imports": {
 		"#lib": "./src/lib/index.ts",
 		"#lib/*": "./src/lib/*"
 	},
-	"svelte": "./dist/index.js",
-	"main": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"svelte": "./dist/src/index.js",
+	"main": "./dist/src/index.js",
+	"types": "./dist/types/index.d.ts",
 	"exports": {
 		"./package.json": "./package.json",
 		"./contexts": {
-			"types": "./dist/contexts.svelte.d.ts",
-			"default": "./dist/contexts.svelte.js"
+			"types": "./dist/types/contexts.svelte.d.ts",
+			"default": "./dist/src/contexts.svelte.js"
 		},
 		"./Markdown.svelte": {
-			"types": "./dist/Markdown.svelte.d.ts",
-			"svelte": "./dist/Markdown.svelte",
-			"default": "./dist/Markdown.svelte"
+			"types": "./dist/types/Markdown.d.svelte.ts",
+			"svelte": "./dist/src/Markdown.svelte",
+			"default": "./dist/src/Markdown.svelte"
 		},
 		"./gfm": {
-			"types": "./dist/gfm/index.d.ts",
-			"svelte": "./dist/gfm/index.js",
-			"default": "./dist/gfm/index.js"
+			"types": "./dist/types/gfm/index.d.ts",
+			"svelte": "./dist/src/gfm/index.js",
+			"default": "./dist/src/gfm/index.js"
 		},
 		".": {
-			"types": "./dist/index.d.ts",
-			"svelte": "./dist/index.js",
-			"default": "./dist/index.js"
+			"types": "./dist/types/index.d.ts",
+			"svelte": "./dist/src/index.js",
+			"default": "./dist/src/index.js"
 		},
 		"./Renderer.svelte": {
-			"types": "./dist/Renderer.svelte.d.ts",
-			"svelte": "./dist/Renderer.svelte",
-			"default": "./dist/Renderer.svelte"
+			"types": "./dist/types/Renderer.d.svelte.ts",
+			"svelte": "./dist/src/Renderer.svelte",
+			"default": "./dist/src/Renderer.svelte"
 		},
 		"./types": {
-			"types": "./dist/types.d.ts",
-			"default": "./dist/types.js"
+			"types": "./dist/types/types.d.ts",
+			"default": "./dist/src/types.js"
 		},
 		"./utils": {
-			"types": "./dist/utils.d.ts",
-			"default": "./dist/utils.js"
+			"types": "./dist/types/utils.d.ts",
+			"default": "./dist/src/utils.js"
 		}
 	},
 	"typesVersions": {
 		">4.0": {
 			"contexts": [
-				"./dist/contexts.svelte.d.ts"
+				"./dist/types/contexts.svelte.d.ts"
 			],
 			"Markdown.svelte": [
-				"./dist/Markdown.svelte.d.ts"
+				"./dist/types/Markdown.d.svelte.ts"
 			],
 			"gfm": [
-				"./dist/gfm/index.d.ts"
+				"./dist/types/gfm/index.d.ts"
 			],
 			"index.d.ts": [
-				"./dist/index.d.ts"
+				"./dist/types/index.d.ts"
 			],
 			"Renderer.svelte": [
-				"./dist/Renderer.svelte.d.ts"
+				"./dist/types/Renderer.d.svelte.ts"
 			],
 			"types": [
-				"./dist/types.d.ts"
+				"./dist/types/types.d.ts"
 			],
 			"utils": [
-				"./dist/utils.d.ts"
+				"./dist/types/utils.d.ts"
 			]
 		}
 	}

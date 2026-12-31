@@ -27,7 +27,6 @@ it('should throw error because circular reference', () => {
 			in Renderer.svelte
 			in Renderer.svelte
 			in Markdown.svelte
-			in undefined
 		]
 	`
 	);
@@ -45,7 +44,6 @@ it('should throw error because circular reference', () => {
 			in Renderer.svelte
 			in Renderer.svelte
 			in Markdown.svelte
-			in undefined
 		]
 	`
 	);

@@ -1,5 +1,5 @@
 name: Setup and Install deps
-description: Setup Node.js/pnpm. Install dependencies.
+description: Setup Node.js/pnpm with mise. Install dependencies.
 inputs:
   registry-url:
     description: npm registry URL for publishing
@@ -7,12 +7,16 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - uses: pnpm/action-setup@v6.1.1
-    - uses: actions/setup-node@v7.1.0
-      with:
-        node-version: lts/*
-        cache: pnpm
-        registry-url: ${{ inputs.registry-url }}
+    - uses: jdx/mise-action@v5.8.0
     - name: Install deps
-      run: pnpm install
+      run: pnpm install --frozen-lockfile
+      shell: bash
+    - name: Configure npm registry
+      if: inputs.registry-url != ''
+      env:
+        REGISTRY_URL: ${{ inputs.registry-url }}
+      run: |
+        registry_url="${REGISTRY_URL%/}/"
+        printf '%s:_authToken=%s\nregistry=%s\n' "${registry_url#*:}" '${NODE_AUTH_TOKEN}' "$registry_url" > "$RUNNER_TEMP/.npmrc"
+        echo "NPM_CONFIG_USERCONFIG=$RUNNER_TEMP/.npmrc" >> "$GITHUB_ENV"
       shell: bash
