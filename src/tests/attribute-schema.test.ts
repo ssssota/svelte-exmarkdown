@@ -2,6 +2,14 @@ import { html, svg } from 'property-information';
 import { expect, it } from 'vitest';
 import { toElementAttributes } from '../lib/utils';
 
+it('uses spaces for token arrays without separator flags', () => {
+	expect(
+		toElementAttributes({ ariaRelevant: ['additions', 'text'] }, false)
+	).toEqual({
+		'aria-relevant': 'additions text'
+	});
+});
+
 it('only applies aliases from the current namespace', () => {
 	expect(toElementAttributes({ strokeWidth: 2 }, false)).toEqual({
 		strokeWidth: 2
@@ -22,11 +30,7 @@ it.each([html, svg])(
 	(schema) => {
 		const tokens = ['one', 'two'];
 		for (const [key, info] of Object.entries(schema.property)) {
-			const expected = info.commaSeparated
-				? 'one, two'
-				: info.spaceSeparated || info.commaOrSpaceSeparated
-					? 'one two'
-					: tokens;
+			const expected = info.commaSeparated ? 'one, two' : 'one two';
 			expect(
 				toElementAttributes({ [key]: tokens }, schema === svg),
 				key

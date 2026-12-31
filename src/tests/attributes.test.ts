@@ -26,7 +26,7 @@ it('renders GFM footnote attributes and links them to the footnote label', () =>
 it('renders HTML property names and joins attribute lists with their declared separator', () => {
 	const { container, getByRole } = render(Markdown, {
 		md: [
-			'<label for="x" data-item-id="1" aria-describedby="a b" class="one two">Label</label>',
+			'<label for="x" data-item-id="1" data-123="x" aria-describedby="a b" class="one two">Label</label>',
 			'<a href="https://example.com" rel="nofollow noopener">External</a>',
 			'<img alt="Example" srcset="small.png 1x, large.png 2x">'
 		].join('\n'),
@@ -35,6 +35,7 @@ it('renders HTML property names and joins attribute lists with their declared se
 	const label = container.querySelector('label');
 	expect(label?.getAttribute('for')).toBe('x');
 	expect(label?.getAttribute('data-item-id')).toBe('1');
+	expect(label?.getAttribute('data-123')).toBe('x');
 	expect(label?.getAttribute('aria-describedby')).toBe('a b');
 	expect(label?.className).toBe('one two');
 	expect(getByRole('link').getAttribute('rel')).toBe('nofollow noopener');

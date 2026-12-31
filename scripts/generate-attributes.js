@@ -1,17 +1,14 @@
 import { writeFileSync } from 'node:fs';
 import { html, svg } from 'property-information';
 
-function separator(info) {
-	if (info.commaSeparated) return ', ';
-	if (info.spaceSeparated || info.commaOrSpaceSeparated) return ' ';
-}
-
 // Share only rules with identical output in both namespaces.
 const sharedKeys = new Set(
 	Object.keys(html.property).filter((key) => {
 		const a = html.property[key];
 		const b = svg.property[key];
-		return b && a.attribute === b.attribute && separator(a) === separator(b);
+		return (
+			b && a.attribute === b.attribute && a.commaSeparated === b.commaSeparated
+		);
 	})
 );
 
@@ -20,13 +17,10 @@ function compact(schema, shared = false) {
 	const dashed = [];
 	const lower = [];
 	const comma = [];
-	const space = [];
 	for (const [key, info] of Object.entries(schema.property)) {
 		if (sharedKeys.has(key) !== shared) continue;
 		const name = info.attribute;
-		const delimiter = separator(info);
-		if (delimiter === ', ') comma.push(name);
-		else if (delimiter === ' ') space.push(name);
+		if (info.commaSeparated) comma.push(name);
 
 		if (key === name) continue;
 		// Store predictable aliases only once, e.g. strokeWidth → stroke-width.
@@ -39,8 +33,7 @@ function compact(schema, shared = false) {
 		aliases,
 		dashed: dashed.join(' '),
 		lower: lower.join(' '),
-		comma,
-		space
+		comma
 	};
 }
 

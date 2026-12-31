@@ -22,17 +22,16 @@ const createSchema = (
 	specific: typeof attributes.html | typeof attributes.svg
 ) => {
 	const names = new Map<string, string>();
-	const separators = new Map<string, string>();
+	const comma = new Set<string>();
 	for (const data of [attributes.shared, specific]) {
 		for (const [key, name] of Object.entries(data.aliases))
 			names.set(key.toLowerCase(), name);
 		for (const name of data.dashed.split(' '))
 			names.set(name.replaceAll('-', ''), name);
 		for (const name of data.lower.split(' ')) names.set(name, name);
-		for (const name of data.space) separators.set(name, ' ');
-		for (const name of data.comma) separators.set(name, ', ');
+		for (const name of data.comma) comma.add(name);
 	}
-	return { names, separators };
+	return { names, comma };
 };
 
 const html = createSchema(attributes.html);
@@ -63,19 +62,24 @@ const normalizeRendererProps = (node: HastNode) => {
 const rehypeNormalizeRendererProps: UnifiedPlugin = () => (node: UnistNode) =>
 	normalizeRendererProps(node as HastNode);
 
+const dataAttribute = (key: string) => {
+	if (!/^data[\w.:][-\w.:]*$/i.test(key)) return key;
+	const suffix = key.slice(4);
+	if (/-[a-z]/.test(suffix)) return key;
+	return 'data-' + camelToKebab(suffix).replace(/^-/, '');
+};
+
 export const toElementAttributes = (
 	properties: HastProperties | undefined,
 	isSvg: boolean
 ) => {
 	if (!properties) return;
-	const { names, separators } = isSvg ? svg : html;
+	const { names, comma } = isSvg ? svg : html;
 	return Object.fromEntries(
 		Object.entries(properties).map(([key, value]) => {
-			const name =
-				names.get(key.toLowerCase()) ??
-				(/^data[A-Z]/.test(key) ? camelToKebab(key) : key);
-			const separator = separators.get(name);
-			if (separator && Array.isArray(value)) value = value.join(separator);
+			const name = names.get(key.toLowerCase()) ?? dataAttribute(key);
+			if (Array.isArray(value))
+				value = value.join(comma.has(name) ? ', ' : ' ');
 			if (name.startsWith('data-') && value === true) value = '';
 			return [name, value];
 		})
