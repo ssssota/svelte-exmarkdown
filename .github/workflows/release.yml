@@ -3,18 +3,22 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 permissions: {}
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 jobs:
   select-mode:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     outputs:
       mode: ${{ steps.select-mode.outputs.mode }}
+      stage: ${{ steps.stage-trigger.outputs.eligible }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: $/.github/actions/setup
         with:
@@ -22,10 +26,17 @@ jobs:
       - name: Select Changesets mode
         id: select-mode
         uses: changesets/action/select-mode@v2.2.0
+      - name: Check if staging is needed
+        id: stage-trigger
+        if: steps.select-mode.outputs.mode == 'publish'
+        env:
+          RELEASE_EVENT_NAME: ${{ github.event_name }}
+          RELEASE_BEFORE_SHA: ${{ github.event.before }}
+        run: node scripts/should-stage.mjs
 
   version:
     needs: select-mode
-    if: needs.select-mode.outputs.mode == 'version'
+    if: github.event_name == 'push' && needs.select-mode.outputs.mode == 'version'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -42,12 +53,12 @@ jobs:
         with:
           push-with-git-cli: true
 
-  publish:
+  stage:
     needs: select-mode
-    if: needs.select-mode.outputs.mode == 'publish'
+    if: needs.select-mode.outputs.mode == 'publish' && needs.select-mode.outputs.stage == 'true'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
       id-token: write
     steps:
       - uses: actions/checkout@v7.0.1
@@ -56,7 +67,7 @@ jobs:
       - uses: $/.github/actions/setup
         with:
           cache: 'false'
-      - name: Publish to npm with trusted publishing
-        uses: changesets/action/publish@v2.2.0
-        with:
-          script: pnpm release
+      - run: pnpm clean
+      - run: pnpm package
+      - name: Stage package with trusted publishing
+        run: pnpm stage publish --provenance --access public --no-git-checks
