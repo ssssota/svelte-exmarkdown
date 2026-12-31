@@ -10,13 +10,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: ./.github/actions/setup
+      - uses: $/.github/actions/setup
         with:
           registry-url: https://registry.npmjs.org
 
       - name: Create Release Pull Request or Publish to npm
         id: changesets
-        uses: changesets/action@v2.1.2
+        uses: changesets/action@v2.2.0
         with:
           publish-script: pnpm release
           push-with-git-cli: true
