@@ -8,7 +8,7 @@ inputs:
 runs:
   using: 'composite'
   steps:
-    - uses: jdx/mise-action@v5.8.0
+    - uses: jdx/mise-action@v5.9.0
       with:
         cache: ${{ inputs.cache }}
     - name: Install deps
