@@ -272,7 +272,7 @@ importers:
         version: 31.3.0
       katex:
         specifier: ^0.19.5
-        version: 0.19.5
+        version: 0.19.8
       mermaid:
         specifier: ^13.0.0
         version: 13.0.0
@@ -1980,8 +1980,8 @@ packages:
     resolution: {integrity: sha512-Eeo8Ys1doU1z+x8AZsPpQu+p/QcZBI5PeOo7QGQdy2x2m0MU/hYagBbGOmXwr5KVbEfVuWv9LpnQWeehogurjg==}
     hasBin: true
 
-  katex@0.19.5:
-    resolution: {integrity: sha512-S25t9vxEtuKec76SkvZRZCef14ft4/fhIqG9ony76PqBg3abLCl48uI0IhljR3kR0MgJ17WiulJ4mOlLha+yBw==}
+  katex@0.19.8:
+    resolution: {integrity: sha512-LxT5l41WxAVoEok9I95H12lVeGjuij85b074nPZBCSM4oHrRjPI/XELAq6PcjaAIIYPcl1skt9IvHSHxsUuh8A==}
     hasBin: true
 
   keyv@5.6.0:
@@ -4352,7 +4352,7 @@ snapshots:
     dependencies:
       commander: 8.3.0
 
-  katex@0.19.5:
+  katex@0.19.8:
     dependencies:
       commander: 15.1.0
 
